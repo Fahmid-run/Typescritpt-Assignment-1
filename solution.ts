@@ -1,23 +1,21 @@
 //PROBLEM 1
 
-function filterEvenNumbers(array: number[]): number[] { 
-  let evenNum:number[]=[]
+function filterEvenNumbers(array: number[]): number[] {
+  let evenNum: number[] = [];
   for (const element of array) {
-    if (element % 2==0) { 
-      evenNum.push(element)
+    if (element % 2 == 0) {
+      evenNum.push(element);
     }
   }
   return evenNum;
-
 }
 
 
 //PROBLEM 2
 
-function reverseString(str:string):string { 
-
-  const reversedSt = str.split("").reverse().join("");
-  return reversedSt;
+function reverseString(str: string): string {
+  const reversedStr = str.split('').reverse().join('');
+  return reversedStr;
 }
 
 
@@ -41,28 +39,13 @@ function checkType(value:StringOrNumber) {
 
 //PROBLEM 4
 
-// type UserType = {
-//   id: number;
-//   name: string;
-//   age: number;
-// };
+const user = { id: 1, name: 'John Doe', age: 21 };
 
-// type keyType<T> = T extends keyof UserType;
-// const user = {
-//   id: 1,
-//   name: "John Doe",
-//   age: 21
-// }
+function getProperty<T, K extends keyof T>(obj: T, key: K): T[K] { 
+  return obj[key];
+}
 
-// function getProperty<T extends UserType>(userObj:UserType,key:string) { 
-
-//   return userObj[key];
-
-// }
-
-// console.log(getProperty(user,'ata'))
-
-
+getProperty(user, 'name');
 
 
 
@@ -92,8 +75,26 @@ toggleReadStatus(myBook)
 
 //PROBLEM 6
 
+class Person {
+  constructor(
+    public name: string,
+    public age: number,
+  ) {}
+}
 
+class Student extends Person {
+  constructor(
+    name: string,
+    age: number,
+    public grade: string,
+  ) {
+    super(name, age);
+  }
 
+  getDetails(): string {
+    return `Name: ${this.name}, Age: ${this.age}, Grade: ${this.grade}`;
+  }
+}
 
 //PROBLEM 7
 
